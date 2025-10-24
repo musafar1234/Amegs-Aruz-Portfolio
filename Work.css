@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+  :root{
+      --bg:#0f1724;
+      --muted:#9aa4b2;
+      --accent:#ff6b6b;
+      --accent-2:#7c5cff;
+      --radius:14px;
+      --max-width:1100px;
+      --gap:24px;
+    }
+
+html{
+    overflow-x: hidden;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    overflow: scroll;
+ background: linear-gradient(to right, rgb(255,255,255), #ff6b6b(241, 235, 229));}
+
+nav{
+    width: 100%;
+    height: 10vh;
+    position: sticky;
+}
+
+
+.nav-container{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.logo1{
+  color:  rgb(109,67, 0);;
+  font-size: 2rem ;
+  font-weight: bold;
+}
+
+.logo{
+    color: black;
+    font-size: 2rem;
+    font-weight: bolder;
+}
+
+.logo span{
+    color: rgb(109,67, 0);
+   
+}
+
+.hamburg, .cancel{
+    cursor: pointer;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    color: black;
+    font-size: 2rem;
+    display: none;
+}
+
+.nav-container .links {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.nav-container .links a{
+    position: relative;
+    font-size: 1.2rem;
+    color: black;
+    text-decoration: none;
+    font-weight: 500;
+    transform: 0.3s linear;
+}
+
+.nav-container .links a::before{
+    position: absolute;
+    content: "";
+    bottom: -3px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background-color: rgb(109,67, 0);
+    transition: 0.2s linear;
+}
+
+.nav-container .links a:hover::before{
+    width: 100%;
+}
+
+.nav-container .contact-btn{
+    background-color: transparent;
+    padding: 5px 20px;
+    border-radius: 20px;
+    border: 2px solid rgb(109,67, 0);
+    transition: 0.2s linear;
+}
+
+.nav-container .contact-btn a{
+    color: rgb(20, 18, 18);
+    transition: 0.3s linear;
+}
+
+.nav-container .contact-btn:hover, .nav-container .contact-btn:hover a{
+     background-color: rgb(15, 14, 12);
+    color: rgb(227, 25, 25);
+}
+
+.nav-container .links a:hover{
+   color: rgb(109,67, 0);
+}
+
+.dropdown{
+    z-index: 100;
+    position: absolute;
+    top: 0;
+    transform: translateY(-500px);
+    width: 100%;
+    height: auto;
+    backdrop-filter: brightness(40%) blur(3px);
+    box-shadow: 0 0 20px black;
+    transition: 0.2s linear;
+}
+
+.dropdown .links a{
+    color: white;
+    display: flex;
+    text-decoration: none;
+    justify-content: center;
+    padding: 15px 0;
+    align-items: center;
+    transition: 0.2s linear;
+}
+
+.dropdown .links a:hover{
+    background-color: rgb(109,67, 0);
+}
+ /* Header */
+    header.site-header{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:40px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:18px;
+    }
+    .brand h1{font-size:18px;margin:0}
+    .brand p{font-size:12px;color:var(--muted);margin:0}
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      margin-left:18px;
+      transition:color .2s;
+    }
+    nav a:hover{color:#fff}
+
+    /* Page intro */
+    .intro{text-align:center;margin-bottom:30px;}
+    .intro h2{font-size:28px;margin-bottom:10px;}
+    .intro p{color:var(--muted);max-width:600px;margin:auto;font-size:15px;}
+
+    /* Filters */
+    .filters{
+      display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+      margin:30px 0 40px;
+    }
+    .filters button{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.08);
+      color:var(--muted);
+      padding:8px 14px;
+      border-radius:10px;
+      font-size:13px;
+      cursor:pointer;
+      transition:all .2s;
+    }
+    .filters button.active,
+    .filters button:hover{
+      color:white;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border-color:transparent;
+    }
+
+    /* Portfolio grid */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:var(--gap);
+      padding-left: 30px;
+      padding-right: 30px;
+    }
+    .project{
+      position:relative;
+      overflow:hidden;
+      border-radius:var(--radius);
+      background:#263861;
+      box-shadow:0 8px 18px rgba(0,0,0,0.4);
+      transition:transform .3s ease, box-shadow .3s ease;
+    }
+    .project:hover{
+      transform:translateY(-6px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    }
+    .project img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+      transition:opacity .3s;
+    }
+    .project-info{
+      padding:16px 18px 20px;
+    }
+    .project-info h3{
+      font-size:17px;margin:0 0 6px 0;
+    }
+    .project-info p{
+      font-size:14px;color:var(--muted);
+    }
+    .tag{
+      position:absolute;
+      top:12px;left:12px;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      font-size:12px;
+      padding:4px 10px;
+      border-radius:8px;
+      font-weight:600;
+    }
+
+    footer.page-footer{
+      margin-top:50px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media(max-width:520px){
+      body{padding:24px}
+      .logo{width:48px;height:48px}
+      .project img{height:180px;}
+      .intro h2{font-size:24px;}
+    }
+
+    
+@media (max-width:884px) {
+    body{
+        overflow-y: visible;
+    }
+
+    nav .logo{
+        position: absolute;
+        top: 16px;
+        left: 15px;
+        font-size: 1.5rem;
+    }
+
+    .main-container{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-container .links{
+        display: none;
+    }
+
+    .hamburg,.cancel{
+        display: block;
+    }
+
+    .main-container .content{
+        width: 80%;
+    }
+
+    .social-links i{
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.5rem;
+    }
+    .cancel{
+        color: white;
+    }
+
+    .main-container .image{
+        width: 80%;
+        margin-bottom: 0px;
+    }
+}
+
